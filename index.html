@@ -1,0 +1,752 @@
+you<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday Cutie</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffe4f2, #ffc6de);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #5b2446;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 24px;
+      box-shadow: 0 18px 45px rgba(255, 105, 180, 0.35);
+      padding: 24px 20px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+      text-align: center;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    h1, h2 {
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      margin-bottom: 0.4rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    p {
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      margin-top: 1rem;
+      padding: 0.8rem 1.8rem;
+      font-size: 0.95rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff8aba, #ff4f9a);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 10px 22px rgba(255, 79, 154, 0.4);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 14px 30px rgba(255, 79, 154, 0.5);
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.98);
+      box-shadow: 0 6px 14px rgba(255, 79, 154, 0.35);
+    }
+
+    .kittens {
+      margin: 0.4rem auto 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .kitten {
+      width: 70px;
+      height: 70px;
+      border-radius: 18px;
+      background: #ffe7f2;
+      border: 2px solid #ffb6da;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 6px 14px rgba(255, 182, 218, 0.6);
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    .quote {
+      font-size: 0.85rem;
+      margin-bottom: 0.6rem;
+      color: #b0306b;
+      font-weight: 600;
+    }
+
+    /* Floating balloons + hearts on first screen */
+    .floating-decor {
+      position: relative;
+      height: 140px;
+      margin: 0.2rem 0 0.8rem;
+      overflow: hidden;
+    }
+
+    .float-balloon,
+    .float-heart {
+      position: absolute;
+      width: 32px;
+      height: 46px;
+      border-radius: 50%;
+      animation: floatUp 7s linear infinite;
+      opacity: 0;
+    }
+
+    .float-balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -16px;
+      left: 50%;
+      width: 2px;
+      height: 24px;
+      background: rgba(255, 255, 255, 0.8);
+      transform: translateX(-50%);
+    }
+
+    .float-heart {
+      width: 34px;
+      height: 34px;
+      transform: rotate(-45deg);
+      border-radius: 50px 50px 5px 5px;
+    }
+
+    .float-heart::before,
+    .float-heart::after {
+      content: "";
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+    }
+
+    .float-heart::before {
+      top: -18px;
+      left: 0;
+    }
+
+    .float-heart::after {
+      top: -18px;
+      left: 18px;
+    }
+
+    /* colorful palette for first screen */
+    .c1 { background:#ff8aba; }
+    .c2 { background:#ffb84d; }
+    .c3 { background:#6bdcff; }
+    .c4 { background:#9b6bff; }
+    .c5 { background:#ff6fae; }
+
+    .c1.float-heart::before,
+    .c1.float-heart::after,
+    .c2.float-heart::before,
+    .c2.float-heart::after,
+    .c3.float-heart::before,
+    .c3.float-heart::after,
+    .c4.float-heart::before,
+    .c4.float-heart::after,
+    .c5.float-heart::before,
+    .c5.float-heart::after {
+      background: inherit;
+    }
+
+    .balloons {
+      position: relative;
+      height: 160px;
+      margin: 0.4rem 0 1rem;
+      overflow: hidden;
+    }
+
+    .balloon {
+      position: absolute;
+      width: 40px;
+      height: 55px;
+      border-radius: 50%;
+      background: #ff8aba;
+      box-shadow: 0 6px 14px rgba(255, 105, 180, 0.6);
+      animation: floatUp 6s ease-in-out infinite;
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -16px;
+      left: 50%;
+      width: 2px;
+      height: 24px;
+      background: #ff9ec5;
+      transform: translateX(-50%);
+    }
+
+    .balloon.heart {
+      width: 42px;
+      height: 42px;
+      background: #ff4f9a;
+      transform: rotate(-45deg);
+      border-radius: 50px 50px 5px 5px;
+    }
+
+    .balloon.heart::before,
+    .balloon.heart::after {
+      content: "";
+      position: absolute;
+      width: 42px;
+      height: 42px;
+      background: #ff4f9a;
+      border-radius: 50%;
+    }
+
+    .balloon.heart::before {
+      top: -18px;
+      left: 0;
+    }
+
+    .balloon.heart::after {
+      top: 0;
+      left: 18px;
+    }
+
+    .cake-wrapper {
+      margin: 0.4rem 0 1.2rem;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    /* CHOCOLATE cake */
+    .cake {
+      width: 180px;
+      height: 120px;
+      background: #3b2316;
+      border-radius: 24px 24px 18px 18px;
+      position: relative;
+      box-shadow: 0 10px 24px rgba(64, 34, 19, 0.8);
+      overflow: hidden;
+    }
+
+    .cake-layer {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      height: 26px;
+      border-radius: 14px;
+      background: #5b3420;
+    }
+
+    .cake-layer:nth-child(1) {
+      bottom: 6px;
+    }
+
+    .cake-layer:nth-child(2) {
+      bottom: 32px;
+      background: #7b4729;
+    }
+
+    .cake-top {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      height: 22px;
+      top: 18px;
+      border-radius: 16px 16px 10px 10px;
+      background: #fdf5e6;
+      box-shadow: 0 4px 8px rgba(88, 49, 26, 0.7);
+    }
+
+    .cake-top::before {
+      content: "";
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      bottom: -8px;
+      height: 10px;
+      background-image: radial-gradient(circle at 0 0, #c47a3f 0 55%, transparent 56%),
+                        radial-gradient(circle at 25% 0, #f7e1b5 0 55%, transparent 56%),
+                        radial-gradient(circle at 50% 0, #c47a3f 0 55%, transparent 56%),
+                        radial-gradient(circle at 75% 0, #f7e1b5 0 55%, transparent 56%),
+                        radial-gradient(circle at 100% 0, #c47a3f 0 55%, transparent 56%);
+      background-size: 20px 20px;
+      background-repeat: repeat-x;
+    }
+
+    .cake-plate {
+      position: absolute;
+      bottom: -10px;
+      left: 8px;
+      right: 8px;
+      height: 16px;
+      background: #f0d4b3;
+      border-radius: 999px;
+      box-shadow: 0 8px 18px rgba(70, 39, 21, 0.8);
+    }
+
+    .candle {
+      position: absolute;
+      width: 10px;
+      height: 40px;
+      background: repeating-linear-gradient(
+        135deg,
+        #fff,
+        #fff 4px,
+        #f5c77b 4px,
+        #f5c77b 8px
+      );
+      left: 50%;
+      transform: translateX(-50%);
+      top: -18px;
+      border-radius: 999px;
+    }
+
+    .flame {
+      position: absolute;
+      width: 16px;
+      height: 24px;
+      background: radial-gradient(circle at 30% 30%, #fff8c4 0 30%, #ffd05f 31% 65%, #ff9f45 66% 100%);
+      border-radius: 50% 50% 50% 50%;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: flicker 0.25s infinite alternate;
+      opacity: 1;
+      transition: opacity 0.25s ease;
+    }
+
+    .cake.cut .flame {
+      opacity: 0;
+    }
+
+    .cake-cut-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      left: 50%;
+      transform: translateX(-50%) scaleY(0);
+      transform-origin: top;
+      border-radius: 999px;
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.9);
+      transition: transform 0.45s ease-out;
+      pointer-events: none;
+    }
+
+    .cake.cut .cake-cut-line {
+      transform: translateX(-50%) scaleY(1);
+    }
+
+    .confetti {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 3;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 8px;
+      height: 14px;
+      border-radius: 3px;
+      background: #ff9cc7;
+      opacity: 0;
+      animation: confettiFall 1.1s ease-out forwards;
+    }
+
+    .flowers {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      overflow: visible;
+      z-index: 4;
+    }
+
+    .flower {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      background: radial-gradient(circle, #ffe6f3 0 40%, #ff9cc7 41% 100%);
+      border-radius: 50%;
+      box-shadow: 0 4px 12px rgba(255, 132, 185, 0.8);
+      transform: scale(0);
+      animation: flowerPop 0.6s ease-out forwards;
+    }
+
+    .flower::before,
+    .flower::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .message-heart {
+      position: relative;
+      width: 240px;
+      height: 220px;
+      margin: 0.6rem auto 0.2rem;
+    }
+
+    .heart-envelope {
+      position: absolute;
+      inset: 0;
+      transform: rotate(-3deg);
+    }
+
+    .heart-envelope-shape {
+      position: absolute;
+      inset: 40px 18px 24px;
+      background: #ffe0f1;
+      border-radius: 24px;
+      box-shadow: 0 12px 26px rgba(255, 132, 185, 0.75);
+      overflow: hidden;
+    }
+
+    .heart-envelope-top {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      right: 24px;
+      height: 70px;
+      background: #ffb6dd;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      opacity: 0.94;
+    }
+
+    .heart-icon {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 54px;
+      height: 48px;
+      background: #ff4f9a;
+      border-radius: 50px 50px 5px 5px;
+    }
+
+    .heart-icon::before,
+    .heart-icon::after {
+      content: "";
+      position: absolute;
+      width: 54px;
+      height: 48px;
+      background: #ff4f9a;
+      border-radius: 50%;
+    }
+
+    .heart-icon::before {
+      top: -25px;
+      left: 0;
+    }
+
+    .heart-icon::after {
+      top: -25px;
+      left: 24px;
+    }
+
+    .message-box {
+      position: absolute;
+      bottom: 22px;
+      left: 26px;
+      right: 26px;
+      top: 58px;
+      background: #fff9fc;
+      border-radius: 18px;
+      padding: 10px 12px;
+      border: 1px dashed #ff9cc7;
+      font-size: 0.82rem;
+      text-align: left;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    .message-label {
+      font-size: 0.75rem;
+      opacity: 0.7;
+      margin-bottom: 4px;
+    }
+
+    .small-note {
+      font-size: 0.75rem;
+      opacity: 0.8;
+      margin-top: 0.4rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(40px); opacity: 0; }
+      20%  { opacity: 1; }
+      80%  { opacity: 1; }
+      100% { transform: translateY(-120px); opacity: 0; }
+    }
+
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(1); filter: drop-shadow(0 0 6px rgba(255, 204, 102, 0.9)); }
+      to   { transform: translateX(-50%) scale(1.08); filter: drop-shadow(0 0 12px rgba(255, 204, 102, 1)); }
+    }
+
+    @keyframes confettiFall {
+      0%   { transform: translateY(-40px) rotateZ(0deg); opacity: 0; }
+      10%  { opacity: 1; }
+      100% { transform: translateY(260px) rotateZ(320deg); opacity: 0; }
+    }
+
+    @keyframes flowerPop {
+      0%   { transform: scale(0); opacity: 0; }
+      60%  { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .top-badge {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 202, 227, 0.95);
+      color: #b0306b;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top-badge">For my cutest person 💌</div>
+
+    <!-- Screen 1 -->
+    <div class="screen active" id="screen-1">
+      <h1>Happy Birthday, Cutie 🎀</h1>
+      <p class="quote">“A very special day to you.”</p>
+      <p class="subtitle">A tiny pink world with some very important kittens just for you.</p>
+
+      <div class="floating-decor">
+        <div class="float-balloon c1" style="left:10%; animation-delay:0s;"></div>
+        <div class="float-heart c2" style="left:24%; animation-delay:1.2s;"></div>
+        <div class="float-balloon c3" style="left:40%; animation-delay:0.7s;"></div>
+        <div class="float-heart c4" style="left:60%; animation-delay:0.3s;"></div>
+        <div class="float-balloon c5" style="left:78%; animation-delay:1.6s;"></div>
+      </div>
+
+      <div class="kittens">
+        <div class="kitten">🐱</div>
+        <div class="kitten">🐾</div>
+        <div class="kitten">😽</div>
+      </div>
+
+      <p>Ready to see what your surprise looks like today?</p>
+      <button class="btn" id="btn-start">Let’s cut the cake 🎂</button>
+    </div>
+
+    <!-- Screen 2 -->
+    <div class="screen" id="screen-2">
+      <h2>Balloon Party Time 🎈</h2>
+      <p class="subtitle">Floating hearts and balloons just to decorate your special moment.</p>
+
+      <div class="balloons" id="balloon-container">
+        <div class="balloon" style="left:10%; animation-delay:0s; background:#ff8aba;"></div>
+        <div class="balloon heart" style="left:35%; animation-delay:0.8s;"></div>
+        <div class="balloon" style="left:60%; animation-delay:0.3s; background:#ffb6dd;"></div>
+        <div class="balloon heart" style="left:80%; animation-delay:1.1s; background:#ff4f9a;"></div>
+      </div>
+
+      <p>Everything is decorated and ready. The only thing missing is you cutting the cake.</p>
+      <button class="btn" id="btn-to-cake">Cut cake 🍰</button>
+    </div>
+
+    <!-- Screen 3 -->
+    <div class="screen" id="screen-3">
+      <h2>Your Chocolate Cake 🍫</h2>
+      <p class="subtitle">Make a wish first… and then we slice the cutest chocolate cake ever.</p>
+
+      <div class="cake-wrapper">
+        <div class="cake" id="cake">
+          <div class="cake-top">
+            <div class="candle">
+              <div class="flame" id="flame"></div>
+            </div>
+          </div>
+          <div class="cake-layer"></div>
+          <div class="cake-layer"></div>
+          <div class="cake-plate"></div>
+          <div class="cake-cut-line" id="cut-line"></div>
+        </div>
+      </div>
+
+      <p id="cake-text">Tap the button when you are ready to cut the cake.</p>
+
+      <div class="confetti" id="confetti"></div>
+      <div class="flowers" id="flowers"></div>
+
+      <button class="btn" id="btn-cut-cake">Cut cake ✂️</button>
+
+      <!-- Message shows only AFTER cake is cut -->
+      <div id="message-section" style="display:none; margin-top:1.4rem;">
+        <div class="message-heart">
+          <div class="heart-envelope">
+            <div class="heart-envelope-top"></div>
+            <div class="heart-envelope-shape"></div>
+            <div class="heart-icon"></div>
+            <div class="message-box">
+              <div class="message-label">a small message for you from me 💌</div>
+Humaiii happy birthday dii❣️ ,inaiku unaku special day un bday😁
+ne epovumea happy ah irukanum atha en aasai
+ne enaku kedaichathuku enna nallathu pannen nu theriyala dii
+I am always grateful to have you
+
+epovum soldra mari tha na epovumea u kuda irupen
+ella situation um irupen
+unoda day ah enjoy pannu
+unna romba miss pandrenn
+
+enala un bday ku panruti ku vara mudiyala
+na vara plan vachu irunthen
+ethunala cancel achu nu unakea theriyum
+na unaku nerya plan vachu irunthen dii
+athellam enala panna mudiyala
+insha allah next year un bday ku varuvenn promise
+
+and epovum happy ah iru
+apo apo sogama irukatha
+un face ku nallavea irukathu
+sirichutea iru
+nalla sapidu
+health pathuko ,thanni kudi 😅
+
+and miss you more
+happy birthdayy🤍
+            </div>
+          </div>
+        </div>
+        <div class="small-note">
+          (This little heart mail is just for you, from me.)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const screen1 = document.getElementById("screen-1");
+    const screen2 = document.getElementById("screen-2");
+    const screen3 = document.getElementById("screen-3");
+
+    const btnStart = document.getElementById("btn-start");
+    const btnToCake = document.getElementById("btn-to-cake");
+    const btnCutCake = document.getElementById("btn-cut-cake");
+
+    const cake = document.getElementById("cake");
+    const cakeText = document.getElementById("cake-text");
+    const confettiContainer = document.getElementById("confetti");
+    const flowersContainer = document.getElementById("flowers");
+    const messageSection = document.getElementById("message-section");
+
+    function showScreen(screen) {
+      [screen1, screen2, screen3].forEach(s => s.classList.remove("active"));
+      screen.classList.add("active");
+    }
+
+    btnStart.addEventListener("click", () => {
+      showScreen(screen2);
+    });
+
+    btnToCake.addEventListener("click", () => {
+      showScreen(screen3);
+    });
+
+    function createConfettiPieces(count) {
+      const colors = ["#ff8aba", "#ffb6dd", "#ffe0f1", "#ff4f9a", "#f5c77b"];
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = Math.random() * 100 + "%";
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDelay = (Math.random() * 0.5).toFixed(2) + "s";
+        confettiContainer.appendChild(piece);
+
+        setTimeout(() => {
+          piece.remove();
+        }, 1400);
+      }
+    }
+
+    function createFlowers(count) {
+      for (let i = 0; i < count; i++) {
+        const f = document.createElement("div");
+        f.className = "flower";
+        const x = 20 + Math.random() * 60;
+        const y = 30 + Math.random() * 40;
+        f.style.left = x + "%";
+        f.style.top = y + "%";
+        f.style.animationDelay = (Math.random() * 0.3).toFixed(2) + "s";
+        flowersContainer.appendChild(f);
+
+        setTimeout(() => {
+          f.remove();
+        }, 1200);
+      }
+    }
+
+    let cakeCut = false;
+
+    btnCutCake.addEventListener("click", () => {
+      if (cakeCut) return;
+      cakeCut = true;
+      cake.classList.add("cut");
+      createConfettiPieces(40);
+      createFlowers(10);
+      cakeText.textContent = "Cake cut successfully! Now read my small message for you. 💘";
+      messageSection.style.display = "block";
+      setTimeout(() => {
+        messageSection.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 400);
+    });
+  </script>
+</body>
+</html>
